@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shredder line, 3D model — Gustaw Max Szperliński</title>
+  <meta name="description" content="Interactive 3D model of a shredder line, built as parametric CAD with an AI agent from 2D drawings.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
+  <style>
+    :root { --bg: #000; --text: #fff; --muted: #888; --border: #222; --panel: rgba(17, 17, 17, 0.82); }
+    @media (prefers-color-scheme: light) {
+      :root { --bg: #fff; --text: #000; --muted: #666; --border: #e5e5e5; --panel: rgba(255, 255, 255, 0.85); }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg);
+      color: var(--text); -webkit-font-smoothing: antialiased; overflow: hidden; }
+    model-viewer { width: 100%; height: 100%; background: radial-gradient(circle at 50% 40%, #e9ebee 0%, #c9cdd3 100%); --poster-color: transparent; }
+    .bar { position: fixed; top: 1rem; left: 1rem; right: 1rem; display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem; padding: 0.75rem 1rem; border: 1px solid var(--border); border-radius: 10px; background: var(--panel);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+    .bar a { color: var(--text); text-decoration: none; font-size: 0.88rem; font-weight: 500; white-space: nowrap; }
+    .bar a:hover { opacity: 0.65; }
+    .bar a:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; border-radius: 4px; }
+    .title { text-align: center; min-width: 0; }
+    .title h1 { font-size: 0.95rem; font-weight: 600; letter-spacing: -0.01em; }
+    .title p { font-size: 0.78rem; color: var(--muted); }
+    .hint { position: fixed; bottom: 1rem; left: 50%; transform: translateX(-50%); padding: 0.45rem 0.85rem;
+      border: 1px solid var(--border); border-radius: 999px; background: var(--panel); color: var(--muted);
+      font-size: 0.78rem; white-space: nowrap; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+    .spacer { width: 5.5rem; }
+    @media (max-width: 600px) {
+      .spacer, .title p { display: none; }
+      .hint { font-size: 0.72rem; }
+    }
+  </style>
+</head>
+
+<body>
+  <model-viewer src="models/shredder_line.glb" poster="images/cad.jpg"
+    alt="3D model of a shredder line: two industrial shredders, a pallet feeding conveyor and inclined belt conveyors"
+    camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="2500" rotation-per-second="12deg"
+    interaction-prompt="none" shadow-intensity="1" shadow-softness="0.8" exposure="1.05" environment-image="neutral"
+    camera-orbit="35deg 60deg 72%" min-camera-orbit="auto 0deg auto" max-camera-orbit="auto 88deg auto"></model-viewer>
+
+  <header class="bar">
+    <a href="/">← Portfolio</a>
+    <div class="title">
+      <h1>Shredder line — 3D model</h1>
+      <p>Parametric CAD written with an AI agent from 2D drawings</p>
+    </div>
+    <span class="spacer" aria-hidden="true"></span>
+  </header>
+
+  <p class="hint" id="hint">Drag to rotate · Scroll to zoom · Right-drag to pan</p>
+  <script>
+    if (matchMedia('(pointer: coarse)').matches) {
+      document.getElementById('hint').textContent = 'Drag to rotate · Pinch to zoom · Two fingers to pan';
+    }
+  </script>
+</body>
+
+</html>

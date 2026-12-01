@@ -260,6 +260,22 @@ a.project-shot:hover img {
   transform: scale(1.02);
 }
 
+.project-shot--render {
+  position: relative;
+}
+
+.project-shot-badge {
+  position: absolute;
+  left: 0.6rem;
+  bottom: 0.6rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.72);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
 .project-shot--render img {
   object-position: center;
 }
