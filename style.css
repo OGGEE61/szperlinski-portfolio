@@ -40,13 +40,123 @@ body {
 }
 
 .wrapper {
-  max-width: 620px;
+  max-width: 980px;
   margin: 0 auto;
 }
 
 /* Nagłówek & Dane Kontaktowe */
 .header {
-  margin-bottom: 4rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 3rem;
+  align-items: start;
+  margin-bottom: 4.5rem;
+}
+
+.intro {
+  max-width: 620px;
+}
+
+/* Karta z hasłem do dem */
+.demo-card {
+  position: sticky;
+  top: 2rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.25rem;
+  background: var(--tag-bg);
+}
+
+.demo-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+}
+
+.demo-text {
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.55;
+  margin-bottom: 1rem;
+}
+
+.demo-card .cf-turnstile:not(:empty) {
+  margin-bottom: 0.75rem;
+}
+
+.demo-state {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.demo-checking {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.demo-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--subtle);
+  animation: demo-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes demo-pulse {
+  50% { opacity: 0.25; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .demo-dot { animation: none; }
+}
+
+.demo-password {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.demo-password code {
+  flex: 1;
+  padding: 0.6rem 0.75rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.95rem;
+  color: var(--text);
+  letter-spacing: 0.02em;
+  user-select: all;
+}
+
+.demo-copy {
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 0 0.9rem;
+  border: 0;
+  border-left: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.demo-copy:hover {
+  background: var(--tag-bg);
+}
+
+.demo-copy:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: -2px;
+}
+
+.demo-error {
+  color: var(--text);
 }
 
 .name {
@@ -98,28 +208,6 @@ body {
 }
 
 /* Sekcja Projektów */
-.demo-access {
-  margin: -1rem 0 2.5rem;
-  font-size: 0.85rem;
-  color: var(--muted);
-}
-
-.demo-note {
-  margin-bottom: 0.75rem;
-}
-
-.demo-password {
-  margin-top: 0.5rem;
-  min-height: 1.4em;
-}
-
-.demo-password code {
-  color: var(--text);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.95rem;
-  user-select: all;
-}
-
 .section-title {
   font-size: 0.82rem;
   font-weight: 600;
@@ -137,8 +225,51 @@ body {
 }
 
 .project-item {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
   border-bottom: 1px solid var(--border);
   padding-bottom: 2.25rem;
+}
+
+.project-shot {
+  display: block;
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--tag-bg);
+  transition: border-color 0.15s ease;
+}
+
+a.project-shot:hover {
+  border-color: var(--border-hover);
+}
+
+.project-shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+  transition: transform 0.3s ease;
+}
+
+a.project-shot:hover img {
+  transform: scale(1.02);
+}
+
+.project-shot--render img {
+  object-position: center;
+}
+
+.project-shot--private {
+  display: grid;
+  place-items: center;
+  font-size: 0.8rem;
+  color: var(--subtle);
+  letter-spacing: 0.04em;
 }
 
 .project-item:last-child {
@@ -234,6 +365,23 @@ body {
 }
 
 /* RWD */
+@media (max-width: 860px) {
+  .header {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .demo-card {
+    position: static;
+    max-width: 420px;
+  }
+
+  .project-item {
+    grid-template-columns: 1fr;
+    gap: 1.1rem;
+  }
+}
+
 @media (max-width: 600px) {
   body {
     padding: 3rem 1.25rem;

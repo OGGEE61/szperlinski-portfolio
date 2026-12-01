@@ -10,12 +10,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 
 <body>
   <div class="wrapper">
     <header class="header">
+      <div class="intro">
       <h1 class="name">Gustaw Max Szperliński</h1>
       <p class="role">Data Engineering • AI & Automation • Digital Twins • Industrial Mechatronics</p>
       <p class="bio">
@@ -29,127 +30,180 @@
         <span class="sep">/</span>
         <a href="mailto:maxgustaw@szperlinski.pl">maxgustaw@szperlinski.pl ↗</a>
       </nav>
+      </div>
+      <aside class="demo-card" aria-labelledby="demo-title">
+        <h2 class="demo-title" id="demo-title">Live demos</h2>
+        <p class="demo-text">The apps below are password-protected. One password opens all of them.</p>
+        <div class="cf-turnstile" data-sitekey="" data-callback="onDemoTurnstile" data-error-callback="onDemoTurnstileError"
+          data-theme="auto" data-size="flexible" data-appearance="interaction-only"></div>
+        <div class="demo-state" id="demo-state" role="status" aria-live="polite">
+          <span class="demo-checking"><span class="demo-dot" aria-hidden="true"></span>Checking you're human…</span>
+        </div>
+      </aside>
     </header>
 
     <main class="main">
       <section class="section">
         <h2 class="section-title">Featured Projects</h2>
 
-        <div class="demo-access">
-          <p class="demo-note">The live demos are password-protected. Confirm you're human to see the password.</p>
-          <div class="cf-turnstile" data-sitekey="" data-callback="onDemoTurnstile" data-theme="auto"></div>
-          <p class="demo-password" id="demo-password" role="status" aria-live="polite"></p>
-        </div>
-
         <ul class="project-list">
           <!-- 1. SportsCar DB -->
           <li class="project-item">
-            <div class="project-header">
-              <a href="https://sportscar-db.vercel.app" target="_blank" rel="noopener noreferrer" class="project-title">
-                SportsCar DB <span>↗</span>
-              </a>
-              <a href="https://github.com/OGGEE61/sportscar-db" target="_blank" rel="noopener noreferrer" class="repo-link">GitHub ↗</a>
-            </div>
-            <p class="project-desc">
-              A tracker for the Polish used market for performance cars: 45 models, each with its own scraper (BMW M, AMG, Audi RS, Porsche Cayman, Honda S2000, GR Yaris and a few classics). Scrapers on a VPS (Docker + cron) read otomoto.pl, OLX and autoplac.pl several times a day and store every sighting as a timestamped observation, so each car keeps its price history, the date its ad went offline and any later relists. The VIN is the car's identity: it is taken from the ad data, Otomoto's VIN reveal or the description, validated, and new cars wait in a review queue. A local Bielik LLM reads ad descriptions for origin market, damage and colours; registration plates are read from photos with YOLOv8 and a plate OCR model; and cars are checked against the state CEPiK register. Each new ad near Poznań is priced against the median of comparable cars.
-            </p>
-            <div class="tags">
-              <span>Python</span>
-              <span>Flask</span>
-              <span>Cloudflare D1 &amp; R2</span>
-              <span>Vercel</span>
-              <span>VIN-Centric Data Model</span>
-              <span>Scrapers on VPS (Docker + cron)</span>
-              <span>Bielik LLM (Ollama)</span>
-              <span>YOLOv8 Plate Detection</span>
-              <span>CEPiK Register Lookups</span>
+            <a class="project-shot" href="https://sportscar-db.vercel.app" target="_blank" rel="noopener noreferrer" tabindex="-1">
+              <img src="images/sportscar.jpg" alt="SportsCar DB dashboard: totals, makes and price ranges" width="1200" height="750" loading="lazy">
+            </a>
+            <div class="project-body">
+              <div class="project-header">
+                <a href="https://sportscar-db.vercel.app" target="_blank" rel="noopener noreferrer" class="project-title">
+                  SportsCar DB <span>↗</span>
+                </a>
+                <a href="https://github.com/OGGEE61/sportscar-db" target="_blank" rel="noopener noreferrer" class="repo-link">GitHub ↗</a>
+              </div>
+              <p class="project-desc">
+                A tracker for the Polish used market for performance cars: 45 models, each with its own scraper (BMW M, AMG, Audi RS, Porsche Cayman, Honda S2000, GR Yaris and a few classics). Scrapers on a VPS (Docker + cron) read otomoto.pl, OLX and autoplac.pl several times a day and store every sighting as a timestamped observation, so each car keeps its price history, the date its ad went offline and any later relists. The VIN is the car's identity: it is taken from the ad data, Otomoto's VIN reveal or the description, validated, and new cars wait in a review queue. A local Bielik LLM reads ad descriptions for origin market, damage and colours; registration plates are read from photos with YOLOv8 and a plate OCR model; and cars are checked against the state CEPiK register. Each new ad near Poznań is priced against the median of comparable cars.
+              </p>
+              <div class="tags">
+                <span>Python</span>
+                <span>Flask</span>
+                <span>Cloudflare D1 &amp; R2</span>
+                <span>Vercel</span>
+                <span>VIN-Centric Data Model</span>
+                <span>Scrapers on VPS (Docker + cron)</span>
+                <span>Bielik LLM (Ollama)</span>
+                <span>YOLOv8 Plate Detection</span>
+                <span>CEPiK Register Lookups</span>
+              </div>
             </div>
           </li>
 
           <!-- 2. Yamaha Listings -->
           <li class="project-item">
-            <div class="project-header">
-              <a href="https://yamaha-listings.maxgustaw.workers.dev" target="_blank" rel="noopener noreferrer" class="project-title">
-                Yamaha Listings <span>↗</span>
-              </a>
-              <a href="https://github.com/OGGEE61/yamaha-listings" target="_blank" rel="noopener noreferrer" class="repo-link">GitHub ↗</a>
-            </div>
-            <p class="project-desc">
-              A tracker for Yamaha motorcycles on OLX.pl: YZ 250 and YZ 250X, WR 250F, WR 250X and WR 450F, XJ6, vintage DT/IT/XT/TT and the Ténéré 700. A Puppeteer scraper runs on GitHub Actions every 4 hours, classifies each listing to an exact model and variant from one model registry, and syncs it to Cloudflare D1 through the Worker's API. A local Bielik LLM adds a second check of the text (2-stroke vs 4-stroke, false matches) and pulls out enthusiast details such as suspension, frame and engine condition. A vision step ranks each listing's photos by their share of blue pixels and sends the best three to Gemini, which decides whether the plastics or wheels are in Yamaha's Iconic Blue. Verdicts below 85% confidence go to a human-in-the-loop review page. The dashboard runs on a Cloudflare Worker with SQL filtering and a price histogram.
-            </p>
-            <div class="tags">
-              <span>Cloudflare Workers</span>
-              <span>Cloudflare D1</span>
-              <span>Puppeteer</span>
-              <span>GitHub Actions</span>
-              <span>Gemini Vision</span>
-              <span>Bielik LLM (Ollama)</span>
-              <span>Human-in-the-Loop Review</span>
+            <a class="project-shot" href="https://yamaha-listings.maxgustaw.workers.dev" target="_blank" rel="noopener noreferrer" tabindex="-1">
+              <img src="images/yamaha.jpg" alt="Yamaha Listings card grid with Iconic Blue verdicts" width="1200" height="750" loading="lazy">
+            </a>
+            <div class="project-body">
+              <div class="project-header">
+                <a href="https://yamaha-listings.maxgustaw.workers.dev" target="_blank" rel="noopener noreferrer" class="project-title">
+                  Yamaha Listings <span>↗</span>
+                </a>
+                <a href="https://github.com/OGGEE61/yamaha-listings" target="_blank" rel="noopener noreferrer" class="repo-link">GitHub ↗</a>
+              </div>
+              <p class="project-desc">
+                A tracker for Yamaha motorcycles on OLX.pl: YZ 250 and YZ 250X, WR 250F, WR 250X and WR 450F, XJ6, vintage DT/IT/XT/TT and the Ténéré 700. A Puppeteer scraper runs on GitHub Actions every 4 hours, classifies each listing to an exact model and variant from one model registry, and syncs it to Cloudflare D1 through the Worker's API. A local Bielik LLM adds a second check of the text (2-stroke vs 4-stroke, false matches) and pulls out enthusiast details such as suspension, frame and engine condition. A vision step ranks each listing's photos by their share of blue pixels and sends the best three to Gemini, which decides whether the plastics or wheels are in Yamaha's Iconic Blue. Verdicts below 85% confidence go to a human-in-the-loop review page. The dashboard runs on a Cloudflare Worker with SQL filtering and a price histogram.
+              </p>
+              <div class="tags">
+                <span>Cloudflare Workers</span>
+                <span>Cloudflare D1</span>
+                <span>Puppeteer</span>
+                <span>GitHub Actions</span>
+                <span>Gemini Vision</span>
+                <span>Bielik LLM (Ollama)</span>
+                <span>Human-in-the-Loop Review</span>
+              </div>
             </div>
           </li>
 
           <!-- 3. Asystent Menago (Menago AI CRM) -->
           <li class="project-item">
-            <div class="project-header">
-              <span class="project-title">Asystent Menago (Menago AI CRM)</span>
-              <span class="repo-link">Commercial System</span>
+            <div class="project-shot project-shot--private" aria-hidden="true">
+              <span>Private client system</span>
             </div>
-            <p class="project-desc">
-              An AI-assisted CRM and finance tool for a music management agency: artists and bands, project hierarchies (albums, singles, tours), agency commissions, contacts, cost and income invoices with Polish VAT rates, and planned budgets against actual costs that roll up through sub-projects. It works with Google Workspace: invoices from Gmail, project folders and imports from Drive, budget sheets in Sheets and contracts generated from templates. An AI inbox reads each invoice, a separate verifier checks it against the source document, and every suggestion waits in an approval queue until the manager accepts it. A chat assistant works through CRM tools and a pgvector knowledge base, asks for confirmation before acting, and money totals are computed in code, never by the model. Gemini runs in the cloud, with Bielik, Qwen and embeddinggemma running locally through Ollama.
-            </p>
-            <div class="tags">
-              <span>Python</span>
-              <span>FastAPI</span>
-              <span>Next.js</span>
-              <span>PostgreSQL + pgvector</span>
-              <span>RAG</span>
-              <span>Gemini</span>
-              <span>Ollama (Bielik, Qwen)</span>
-              <span>Google Workspace APIs</span>
-              <span>Human-in-the-Loop Approvals</span>
+            <div class="project-body">
+              <div class="project-header">
+                <span class="project-title">Asystent Menago (Menago AI CRM)</span>
+                <span class="repo-link">Commercial System</span>
+              </div>
+              <p class="project-desc">
+                An AI-assisted CRM and finance tool for a music management agency: artists and bands, project hierarchies (albums, singles, tours), agency commissions, contacts, cost and income invoices with Polish VAT rates, and planned budgets against actual costs that roll up through sub-projects. It works with Google Workspace: invoices from Gmail, project folders and imports from Drive, budget sheets in Sheets and contracts generated from templates. An AI inbox reads each invoice, a separate verifier checks it against the source document, and every suggestion waits in an approval queue until the manager accepts it. A chat assistant works through CRM tools and a pgvector knowledge base, asks for confirmation before acting, and money totals are computed in code, never by the model. Gemini runs in the cloud, with Bielik, Qwen and embeddinggemma running locally through Ollama.
+              </p>
+              <div class="tags">
+                <span>Python</span>
+                <span>FastAPI</span>
+                <span>Next.js</span>
+                <span>PostgreSQL + pgvector</span>
+                <span>RAG</span>
+                <span>Gemini</span>
+                <span>Ollama (Bielik, Qwen)</span>
+                <span>Google Workspace APIs</span>
+                <span>Human-in-the-Loop Approvals</span>
+              </div>
             </div>
           </li>
 
           <!-- 4. Sawmills Poland -->
           <li class="project-item">
-            <div class="project-header">
-              <a href="https://sawmills-poland.pages.dev/src/dashboard/" target="_blank" rel="noopener noreferrer" class="project-title">
-                Sawmills Poland <span>↗</span>
-              </a>
-              <a href="https://github.com/OGGEE61/sawmills-poland" target="_blank" rel="noopener noreferrer" class="repo-link">GitHub ↗</a>
-            </div>
-            <p class="project-desc">
-              A lead-generation pipeline for selling wood chippers and briquetting machines to Polish firms with wood waste. It collects sole traders from the CEIDG API and companies from the KRS register (walking the official API, including every company registered since 2022), then adds contacts and size signals from GUS REGON, the VAT white list, company websites, web search and EU project lists. A scoring step ranks about 8,900 active firms into tiers by likely fit and suggests the machine to offer. The dashboard shows the firms on a d3 map of Poland with Chart.js charts, next to a sortable lead list. Production runs with Docker Compose (nginx, the app, PostgreSQL) on the company server, with a monthly data refresh.
-            </p>
-            <div class="tags">
-              <span>Python</span>
-              <span>CEIDG &amp; KRS APIs</span>
-              <span>GUS REGON</span>
-              <span>Lead Scoring</span>
-              <span>d3 Map &amp; Chart.js</span>
-              <span>PostgreSQL</span>
-              <span>Docker Compose</span>
+            <a class="project-shot" href="https://sawmills-poland.pages.dev/src/dashboard/" target="_blank" rel="noopener noreferrer" tabindex="-1">
+              <img src="images/sawmills.jpg" alt="Sawmills Poland dashboard with a map of Poland and charts" width="1200" height="750" loading="lazy">
+            </a>
+            <div class="project-body">
+              <div class="project-header">
+                <a href="https://sawmills-poland.pages.dev/src/dashboard/" target="_blank" rel="noopener noreferrer" class="project-title">
+                  Sawmills Poland <span>↗</span>
+                </a>
+                <a href="https://github.com/OGGEE61/sawmills-poland" target="_blank" rel="noopener noreferrer" class="repo-link">GitHub ↗</a>
+              </div>
+              <p class="project-desc">
+                A lead-generation pipeline for selling wood chippers and briquetting machines to Polish firms with wood waste. It collects sole traders from the CEIDG API and companies from the KRS register (walking the official API, including every company registered since 2022), then adds contacts and size signals from GUS REGON, the VAT white list, company websites, web search and EU project lists. A scoring step ranks about 8,900 active firms into tiers by likely fit and suggests the machine to offer. The dashboard shows the firms on a d3 map of Poland with Chart.js charts, next to a sortable lead list. Production runs with Docker Compose (nginx, the app, PostgreSQL) on the company server, with a monthly data refresh.
+              </p>
+              <div class="tags">
+                <span>Python</span>
+                <span>CEIDG &amp; KRS APIs</span>
+                <span>GUS REGON</span>
+                <span>Lead Scoring</span>
+                <span>d3 Map &amp; Chart.js</span>
+                <span>PostgreSQL</span>
+                <span>Docker Compose</span>
+              </div>
             </div>
           </li>
 
           <!-- 5. Machine Maintenance App -->
           <li class="project-item">
-            <div class="project-header">
-              <a href="https://machine-maintenance-app.vercel.app" target="_blank" rel="noopener noreferrer" class="project-title">
-                Machine Maintenance App <span>↗</span>
-              </a>
-              <a href="https://github.com/OGGEE61/machine-maintenance-app" target="_blank" rel="noopener noreferrer" class="repo-link">GitHub ↗</a>
+            <a class="project-shot" href="https://machine-maintenance-app.vercel.app" target="_blank" rel="noopener noreferrer" tabindex="-1">
+              <img src="images/machine.jpg" alt="GROSS spare-parts portal home page with the machine catalogue" width="1200" height="750" loading="lazy">
+            </a>
+            <div class="project-body">
+              <div class="project-header">
+                <a href="https://machine-maintenance-app.vercel.app" target="_blank" rel="noopener noreferrer" class="project-title">
+                  Machine Maintenance App <span>↗</span>
+                </a>
+                <a href="https://github.com/OGGEE61/machine-maintenance-app" target="_blank" rel="noopener noreferrer" class="repo-link">GitHub ↗</a>
+              </div>
+              <p class="project-desc">
+                A self-service spare-parts portal for GROSS briquetting machines and industrial shredders. Each machine gets a QR sticker at the factory. A customer scans it with the phone camera (or types the serial number) and lands on that machine's page: technical specifications, a brochure, and an X-ray diagram whose hotspots open the parts of each module. Ordering needs no account: the cart survives a refresh, and staff get each order by email. An admin panel behind a PIN registers machines and prints their stickers, keeps client details visible to staff only, and moves orders through a to-do queue with CSV export. Covered by Vitest unit tests and Playwright end-to-end tests.
+              </p>
+              <div class="tags">
+                <span>TypeScript</span>
+                <span>Next.js 16</span>
+                <span>Neon Postgres</span>
+                <span>Tailwind CSS</span>
+                <span>QR Scanning (jsQR)</span>
+                <span>Vitest &amp; Playwright</span>
+              </div>
             </div>
-            <p class="project-desc">
-              A self-service spare-parts portal for GROSS briquetting machines and industrial shredders. Each machine gets a QR sticker at the factory. A customer scans it with the phone camera (or types the serial number) and lands on that machine's page: technical specifications, a brochure, and an X-ray diagram whose hotspots open the parts of each module. Ordering needs no account: the cart survives a refresh, and staff get each order by email. An admin panel behind a PIN registers machines and prints their stickers, keeps client details visible to staff only, and moves orders through a to-do queue with CSV export. Covered by Vitest unit tests and Playwright end-to-end tests.
-            </p>
-            <div class="tags">
-              <span>TypeScript</span>
-              <span>Next.js 16</span>
-              <span>Neon Postgres</span>
-              <span>Tailwind CSS</span>
-              <span>QR Scanning (jsQR)</span>
-              <span>Vitest &amp; Playwright</span>
+          </li>
+
+          <!-- 6. AI-Assisted CAD -->
+          <li class="project-item">
+            <div class="project-shot project-shot--render">
+              <img src="images/cad.jpg" alt="Render of a shredder line with two shredders and belt conveyors, modelled from 2D drawings" width="1200" height="675" loading="lazy">
+            </div>
+            <div class="project-body">
+              <div class="project-header">
+                <span class="project-title">AI-Assisted CAD (Text-to-CAD)</span>
+                <span class="repo-link">Personal Project</span>
+              </div>
+              <p class="project-desc">
+                Mechanical CAD with an AI agent: from a text brief or a 2D drawing, the agent writes the 3D model as parametric Python code (build123d), so every dimension stays editable and the model can be rebuilt after each change. I use it both to turn 2D drawings into 3D and to design models from scratch. The example is a complete shredder line, with two industrial shredders, a pallet feeding conveyor and inclined belt conveyors, rebuilt from a 1:50 installation plan and a conveyor schematic. Key dimensions come straight from the drawings (11.5 m overall length, 35° conveyor inclines) and the rest is scaled from the views. The model is exported to GLB and rendered in Blender from a script.
+              </p>
+              <div class="tags">
+                <span>AI Agent Workflow</span>
+                <span>Python</span>
+                <span>build123d (Parametric CAD)</span>
+                <span>2D Drawing to 3D Model</span>
+                <span>GLB Export</span>
+                <span>Blender Rendering</span>
+              </div>
             </div>
           </li>
         </ul>
@@ -164,22 +218,50 @@
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   <script>
     // Turnstile calls this once the visitor passes; the worker checks the token and returns the password
-    window.onDemoTurnstile = function (token) {
-      var out = document.getElementById('demo-password');
-      fetch('/api/demo-password', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ token: token })
-      })
-        .then(function (res) { return res.ok ? res.json() : Promise.reject(res.status); })
-        .then(function (data) {
-          out.textContent = 'Password: ';
-          var code = document.createElement('code');
-          code.textContent = data.password;
-          out.appendChild(code);
+    (function () {
+      var state = document.getElementById('demo-state');
+
+      function showError() {
+        state.innerHTML = '';
+        var p = document.createElement('span');
+        p.className = 'demo-error';
+        p.textContent = "Couldn't verify you. Refresh the page to try again.";
+        state.appendChild(p);
+      }
+
+      function showPassword(password) {
+        state.innerHTML = '';
+        var row = document.createElement('div');
+        row.className = 'demo-password';
+        var code = document.createElement('code');
+        code.textContent = password;
+        var button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'demo-copy';
+        button.textContent = 'Copy';
+        button.addEventListener('click', function () {
+          navigator.clipboard.writeText(password).then(function () {
+            button.textContent = 'Copied';
+            setTimeout(function () { button.textContent = 'Copy'; }, 1600);
+          });
+        });
+        row.appendChild(code);
+        row.appendChild(button);
+        state.appendChild(row);
+      }
+
+      window.onDemoTurnstileError = showError;
+      window.onDemoTurnstile = function (token) {
+        fetch('/api/demo-password', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ token: token })
         })
-        .catch(function () { out.textContent = 'Could not verify. Refresh the page and try again.'; });
-    };
+          .then(function (res) { return res.ok ? res.json() : Promise.reject(res.status); })
+          .then(function (data) { showPassword(data.password); })
+          .catch(showError);
+      };
+    })();
   </script>
   <script>
     (function () {
