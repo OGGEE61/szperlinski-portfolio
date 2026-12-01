@@ -76,7 +76,31 @@
             </div>
           </li>
 
-          <!-- 2. Yamaha Listings -->
+          <!-- 2. AI-Assisted CAD -->
+          <li class="project-item">
+            <div class="project-shot project-shot--render">
+              <img src="images/cad.jpg" alt="Render of a shredder line with two shredders and belt conveyors, modelled from 2D drawings" width="1200" height="675" loading="lazy">
+            </div>
+            <div class="project-body">
+              <div class="project-header">
+                <span class="project-title">AI-Assisted CAD (Text-to-CAD)</span>
+                <span class="repo-link">Personal Project</span>
+              </div>
+              <p class="project-desc">
+                Mechanical CAD with an AI agent: from a text brief or a 2D drawing, the agent writes the 3D model as parametric Python code (build123d), so every dimension stays editable and the model can be rebuilt after each change. I use it both to turn 2D drawings into 3D and to design models from scratch. The example is a complete shredder line, with two industrial shredders, a pallet feeding conveyor and inclined belt conveyors, rebuilt from a 1:50 installation plan and a conveyor schematic. Key dimensions come straight from the drawings (11.5 m overall length, 35° conveyor inclines) and the rest is scaled from the views. The model is exported to GLB and rendered in Blender from a script.
+              </p>
+              <div class="tags">
+                <span>AI Agent Workflow</span>
+                <span>Python</span>
+                <span>build123d (Parametric CAD)</span>
+                <span>2D Drawing to 3D Model</span>
+                <span>GLB Export</span>
+                <span>Blender Rendering</span>
+              </div>
+            </div>
+          </li>
+
+          <!-- 3. Yamaha Listings -->
           <li class="project-item">
             <a class="project-shot" href="https://yamaha-listings.maxgustaw.workers.dev" target="_blank" rel="noopener noreferrer" tabindex="-1">
               <img src="images/yamaha.jpg" alt="Yamaha Listings card grid with Iconic Blue verdicts" width="1200" height="750" loading="lazy">
@@ -99,33 +123,6 @@
                 <span>Gemini Vision</span>
                 <span>Bielik LLM (Ollama)</span>
                 <span>Human-in-the-Loop Review</span>
-              </div>
-            </div>
-          </li>
-
-          <!-- 3. Asystent Menago (Menago AI CRM) -->
-          <li class="project-item">
-            <div class="project-shot project-shot--private" aria-hidden="true">
-              <span>Private client system</span>
-            </div>
-            <div class="project-body">
-              <div class="project-header">
-                <span class="project-title">Asystent Menago (Menago AI CRM)</span>
-                <span class="repo-link">Commercial System</span>
-              </div>
-              <p class="project-desc">
-                An AI-assisted CRM and finance tool for a music management agency: artists and bands, project hierarchies (albums, singles, tours), agency commissions, contacts, cost and income invoices with Polish VAT rates, and planned budgets against actual costs that roll up through sub-projects. It works with Google Workspace: invoices from Gmail, project folders and imports from Drive, budget sheets in Sheets and contracts generated from templates. An AI inbox reads each invoice, a separate verifier checks it against the source document, and every suggestion waits in an approval queue until the manager accepts it. A chat assistant works through CRM tools and a pgvector knowledge base, asks for confirmation before acting, and money totals are computed in code, never by the model. Gemini runs in the cloud, with Bielik, Qwen and embeddinggemma running locally through Ollama.
-              </p>
-              <div class="tags">
-                <span>Python</span>
-                <span>FastAPI</span>
-                <span>Next.js</span>
-                <span>PostgreSQL + pgvector</span>
-                <span>RAG</span>
-                <span>Gemini</span>
-                <span>Ollama (Bielik, Qwen)</span>
-                <span>Google Workspace APIs</span>
-                <span>Human-in-the-Loop Approvals</span>
               </div>
             </div>
           </li>
@@ -183,26 +180,29 @@
             </div>
           </li>
 
-          <!-- 6. AI-Assisted CAD -->
+          <!-- 6. Asystent Menago (Menago AI CRM) -->
           <li class="project-item">
-            <div class="project-shot project-shot--render">
-              <img src="images/cad.jpg" alt="Render of a shredder line with two shredders and belt conveyors, modelled from 2D drawings" width="1200" height="675" loading="lazy">
+            <div class="project-shot project-shot--private" aria-hidden="true">
+              <span>Private client system</span>
             </div>
             <div class="project-body">
               <div class="project-header">
-                <span class="project-title">AI-Assisted CAD (Text-to-CAD)</span>
-                <span class="repo-link">Personal Project</span>
+                <span class="project-title">Asystent Menago (Menago AI CRM)</span>
+                <span class="repo-link">Commercial System</span>
               </div>
               <p class="project-desc">
-                Mechanical CAD with an AI agent: from a text brief or a 2D drawing, the agent writes the 3D model as parametric Python code (build123d), so every dimension stays editable and the model can be rebuilt after each change. I use it both to turn 2D drawings into 3D and to design models from scratch. The example is a complete shredder line, with two industrial shredders, a pallet feeding conveyor and inclined belt conveyors, rebuilt from a 1:50 installation plan and a conveyor schematic. Key dimensions come straight from the drawings (11.5 m overall length, 35° conveyor inclines) and the rest is scaled from the views. The model is exported to GLB and rendered in Blender from a script.
+                An AI-assisted CRM and finance tool for a music management agency: artists and bands, project hierarchies (albums, singles, tours), agency commissions, contacts, cost and income invoices with Polish VAT rates, and planned budgets against actual costs that roll up through sub-projects. It works with Google Workspace: invoices from Gmail, project folders and imports from Drive, budget sheets in Sheets and contracts generated from templates. An AI inbox reads each invoice, a separate verifier checks it against the source document, and every suggestion waits in an approval queue until the manager accepts it. A chat assistant works through CRM tools and a pgvector knowledge base, asks for confirmation before acting, and money totals are computed in code, never by the model. Gemini runs in the cloud, with Bielik, Qwen and embeddinggemma running locally through Ollama.
               </p>
               <div class="tags">
-                <span>AI Agent Workflow</span>
                 <span>Python</span>
-                <span>build123d (Parametric CAD)</span>
-                <span>2D Drawing to 3D Model</span>
-                <span>GLB Export</span>
-                <span>Blender Rendering</span>
+                <span>FastAPI</span>
+                <span>Next.js</span>
+                <span>PostgreSQL + pgvector</span>
+                <span>RAG</span>
+                <span>Gemini</span>
+                <span>Ollama (Bielik, Qwen)</span>
+                <span>Google Workspace APIs</span>
+                <span>Human-in-the-Loop Approvals</span>
               </div>
             </div>
           </li>
