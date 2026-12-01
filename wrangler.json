@@ -8,11 +8,7 @@
     "binding": "ASSETS",
     "run_worker_first": true
   },
-  "d1_databases": [
-    {
-      "binding": "GUARD",
-      "database_name": "site-login-guard",
-      "database_id": "cbd6112d-8979-430c-be60-fbdca8329963"
-    }
-  ]
+  "vars": {
+    "TURNSTILE_SITE_KEY": "0x4AAAAAAGbA26LysoBD3Xb7"
+  }
 }

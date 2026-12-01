@@ -98,6 +98,28 @@ body {
 }
 
 /* Sekcja Projektów */
+.demo-access {
+  margin: -1rem 0 2.5rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.demo-note {
+  margin-bottom: 0.75rem;
+}
+
+.demo-password {
+  margin-top: 0.5rem;
+  min-height: 1.4em;
+}
+
+.demo-password code {
+  color: var(--text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.95rem;
+  user-select: all;
+}
+
 .section-title {
   font-size: 0.82rem;
   font-weight: 600;
