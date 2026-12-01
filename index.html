@@ -65,13 +65,10 @@
               <div class="tags">
                 <span>Python</span>
                 <span>Flask</span>
+                <span>Web Scraping (Docker + cron)</span>
                 <span>Cloudflare D1 &amp; R2</span>
-                <span>Vercel</span>
-                <span>VIN-Centric Data Model</span>
-                <span>Scrapers on VPS (Docker + cron)</span>
-                <span>Bielik LLM (Ollama)</span>
-                <span>YOLOv8 Plate Detection</span>
-                <span>CEPiK Register Lookups</span>
+                <span>Bielik LLM</span>
+                <span>YOLOv8 + OCR</span>
               </div>
             </div>
           </li>
@@ -90,12 +87,11 @@
                 Mechanical CAD with an AI agent: from a text brief or a 2D drawing, the agent writes the 3D model as parametric Python code (build123d), so every dimension stays editable and the model can be rebuilt after each change. I use it both to turn 2D drawings into 3D and to design models from scratch. The example is a complete shredder line, with two industrial shredders, a pallet feeding conveyor and inclined belt conveyors, rebuilt from a 1:50 installation plan and a conveyor schematic. Key dimensions come straight from the drawings (11.5 m overall length, 35° conveyor inclines) and the rest is scaled from the views. The model is exported to GLB and rendered in Blender from a script.
               </p>
               <div class="tags">
-                <span>AI Agent Workflow</span>
+                <span>AI Agent</span>
                 <span>Python</span>
                 <span>build123d (Parametric CAD)</span>
-                <span>2D Drawing to 3D Model</span>
-                <span>GLB Export</span>
-                <span>Blender Rendering</span>
+                <span>2D Drawing → 3D Model</span>
+                <span>Blender</span>
               </div>
             </div>
           </li>
@@ -118,11 +114,10 @@
               <div class="tags">
                 <span>Astro</span>
                 <span>TypeScript</span>
-                <span>3 Languages (PL / EN / DE)</span>
                 <span>WordPress Migration</span>
-                <span>Leaflet</span>
+                <span>PL / EN / DE</span>
+                <span>SEO &amp; Structured Data</span>
                 <span>Cloudflare Pages</span>
-                <span>Structured Data (SEO)</span>
               </div>
             </div>
           </li>
@@ -143,13 +138,12 @@
                 A tracker for Yamaha motorcycles on OLX.pl: YZ 250 and YZ 250X, WR 250F, WR 250X and WR 450F, XJ6, vintage DT/IT/XT/TT and the Ténéré 700. A Puppeteer scraper runs on GitHub Actions every 4 hours, classifies each listing to an exact model and variant from one model registry, and syncs it to Cloudflare D1 through the Worker's API. A local Bielik LLM adds a second check of the text (2-stroke vs 4-stroke, false matches) and pulls out enthusiast details such as suspension, frame and engine condition. A vision step ranks each listing's photos by their share of blue pixels and sends the best three to Gemini, which decides whether the plastics or wheels are in Yamaha's Iconic Blue. Verdicts below 85% confidence go to a human-in-the-loop review page. The dashboard runs on a Cloudflare Worker with SQL filtering and a price histogram.
               </p>
               <div class="tags">
-                <span>Cloudflare Workers</span>
-                <span>Cloudflare D1</span>
+                <span>Cloudflare Workers &amp; D1</span>
                 <span>Puppeteer</span>
                 <span>GitHub Actions</span>
                 <span>Gemini Vision</span>
-                <span>Bielik LLM (Ollama)</span>
-                <span>Human-in-the-Loop Review</span>
+                <span>Bielik LLM</span>
+                <span>Human-in-the-Loop</span>
               </div>
             </div>
           </li>
@@ -171,10 +165,9 @@
               </p>
               <div class="tags">
                 <span>Python</span>
-                <span>CEIDG &amp; KRS APIs</span>
-                <span>GUS REGON</span>
+                <span>Public Registry APIs (CEIDG, KRS, GUS)</span>
                 <span>Lead Scoring</span>
-                <span>d3 Map &amp; Chart.js</span>
+                <span>d3 &amp; Chart.js</span>
                 <span>PostgreSQL</span>
                 <span>Docker Compose</span>
               </div>
@@ -198,10 +191,10 @@
               </p>
               <div class="tags">
                 <span>TypeScript</span>
-                <span>Next.js 16</span>
+                <span>Next.js</span>
                 <span>Neon Postgres</span>
                 <span>Tailwind CSS</span>
-                <span>QR Scanning (jsQR)</span>
+                <span>QR Scanning</span>
                 <span>Vitest &amp; Playwright</span>
               </div>
             </div>
@@ -223,13 +216,10 @@
               <div class="tags">
                 <span>Python</span>
                 <span>FastAPI</span>
-                <span>Next.js</span>
-                <span>PostgreSQL + pgvector</span>
-                <span>RAG</span>
-                <span>Gemini</span>
-                <span>Ollama (Bielik, Qwen)</span>
+                <span>PostgreSQL + pgvector (RAG)</span>
+                <span>Gemini &amp; Local LLMs (Ollama)</span>
                 <span>Google Workspace APIs</span>
-                <span>Human-in-the-Loop Approvals</span>
+                <span>Human-in-the-Loop</span>
               </div>
             </div>
           </li>
