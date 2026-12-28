@@ -60,7 +60,7 @@
                 <a href="https://github.com/OGGEE61/sportscar-db" target="_blank" rel="noopener noreferrer" class="repo-link">GitHub ↗</a>
               </div>
               <p class="project-desc">
-                A tracker for the Polish used market for performance cars: 45 models, each with its own scraper (BMW M, AMG, Audi RS, Porsche Cayman, Honda S2000, GR Yaris and a few classics). Scrapers on a VPS (Docker + cron) read otomoto.pl, OLX and autoplac.pl several times a day and store every sighting as a timestamped observation, so each car keeps its price history, the date its ad went offline and any later relists. The VIN is the car's identity: it is taken from the ad data, Otomoto's VIN reveal or the description, validated, and new cars wait in a review queue. A local Bielik LLM reads ad descriptions for origin market, damage and colours; registration plates are read from photos with YOLOv8 and a plate OCR model; and cars are checked against the state CEPiK register. Each new ad near Poznań is priced against the median of comparable cars.
+                A tracker for the Polish used market for performance cars: 51 models, from the BMW M, AMG and Audi RS ranges to the Porsche Cayman, Honda S2000, GR Yaris and classics from the 1980s and 1990s. Scrapers on a VPS (Docker + cron) read three online marketplaces every day and store each sighting as a timestamped observation. The database holds over 3,000 cars and 75,000 observations, so it shows how a price moved, how long an ad stayed up and whether the car came back in a new ad. The VIN is the car's identity; cars without one get their own ID, and likely duplicates are proposed for a person to merge. A local Bielik LLM reads the descriptions, YOLOv8 and an OCR model read registration plates from photos, and cars are checked against CEPiK, the state vehicle register. New ads near Poznań are priced against the median of similar cars. An MCP server lets Claude help with the review, and every change it makes needs my approval.
               </p>
               <div class="tags">
                 <span>Python</span>
@@ -69,6 +69,7 @@
                 <span>Cloudflare D1 &amp; R2</span>
                 <span>Bielik LLM</span>
                 <span>YOLOv8 + OCR</span>
+                <span>MCP Server</span>
               </div>
             </div>
           </li>
@@ -87,7 +88,7 @@
                 <a href="/cad#t80" class="repo-link">T-80BV model ↗</a>
               </div>
               <p class="project-desc">
-                Mechanical CAD with an AI agent: from a text brief or a 2D drawing, the agent writes the 3D model as parametric Python code (build123d), so every dimension stays editable and the model can be rebuilt after each change. I use it both to turn 2D drawings into 3D and to design models from scratch. The example is a complete shredder line, with two industrial shredders, a pallet feeding conveyor and inclined belt conveyors, rebuilt from a 1:50 installation plan and a conveyor schematic. Key dimensions come straight from the drawings (11.5 m overall length, 35° conveyor inclines) and the rest is scaled from the views. The model is exported to GLB and rendered in Blender from a script, and you can explore it in 3D in the browser. A second tab in the viewer shows a T-80BV tank in 1:35 scale.
+                Mechanical CAD with an AI agent: from a text brief or a 2D drawing, the agent writes the 3D model as parametric Python code (build123d), so every dimension stays editable and the model can be rebuilt after each change. The example is a complete shredder line with two industrial shredders, a pallet feeding conveyor and inclined belt conveyors, rebuilt from a 1:50 installation plan and a conveyor schematic. Key dimensions come straight from the drawings (11.5 m overall length, 35° conveyor inclines) and the rest is scaled from the views. The model is exported to GLB, rendered in Blender from a script and can be explored in the browser. A second tab in the viewer shows a T-80BV tank in 1:35 scale.
               </p>
               <div class="tags">
                 <span>AI Agent</span>
@@ -112,7 +113,7 @@
                 <span class="repo-link">Company Website</span>
               </div>
               <p class="project-desc">
-                A new website for Nexopel, an engineering company that builds wood pellet lines and supplies industrial burners and shredders. It replaces a WordPress site with a static Astro build of 154 pages in Polish, English and German. Every old address keeps working: the URLs mirror the old site, and redirects are written once and turned into Apache and nginx rules at build time. The GROSS dealer section is a catalogue of 27 shredders and briquetting machines, imported from the Machine Maintenance App's data, each with an interactive cutaway and a data sheet. The site also has an interactive pellet-line diagram, a projects map drawn with Leaflet without a tile server, a 4-step quote wizard and FAQ pages with structured data for Google. Videos load from YouTube only after a click. The contact form has three backends: PHP for shared hosting, nginx with PHP-FPM for a VPS, and a Cloudflare Pages Function that sends mail through Resend.
+                A new website for Nexopel, an engineering company that builds wood pellet lines and supplies industrial burners and shredders. It is built to replace a WordPress site with a static Astro build of over 150 pages in Polish, English and German. Old addresses keep working: redirects are written once and turned into Apache and nginx rules at build time. The GROSS dealer section is a searchable catalogue of 27 shredders and briquetting machines, each with an interactive cutaway and a data sheet. The site also has an interactive pellet-line diagram, a projects map that needs no external map server, a 4-step quote wizard and structured data for Google. All pages went through an accessibility audit, and photos were converted to WebP, so the heaviest page is about 0.5 MB.
               </p>
               <div class="tags">
                 <span>Astro</span>
@@ -138,14 +139,13 @@
                 <a href="https://github.com/OGGEE61/yamaha-listings" target="_blank" rel="noopener noreferrer" class="repo-link">GitHub ↗</a>
               </div>
               <p class="project-desc">
-                A tracker for Yamaha motorcycles on OLX.pl: YZ 250 and YZ 250X, WR 250F, WR 250X and WR 450F, XJ6, vintage DT/IT/XT/TT and the Ténéré 700. A Puppeteer scraper runs on GitHub Actions every 4 hours, classifies each listing to an exact model and variant from one model registry, and syncs it to Cloudflare D1 through the Worker's API. A local Bielik LLM adds a second check of the text (2-stroke vs 4-stroke, false matches) and pulls out enthusiast details such as suspension, frame and engine condition. A vision step ranks each listing's photos by their share of blue pixels and sends the best three to Gemini, which decides whether the plastics or wheels are in Yamaha's Iconic Blue. Verdicts below 85% confidence go to a human-in-the-loop review page. The dashboard runs on a Cloudflare Worker with SQL filtering and a price histogram.
+                A tracker for Yamaha motorcycles on OLX.pl: YZ 250 and YZ 250X, WR 250F, WR 250X and WR 450F, XJ6, vintage DT/IT/XT/TT and the Ténéré 700. A Cloudflare Worker starts a Puppeteer scraper on GitHub Actions every 30 minutes. Each listing is matched to an exact model from one registry and saved in Cloudflare D1. To find bikes in Yamaha's Iconic Blue, two different Gemini models judge the best photos independently, and code checks their answers against the colours they report. When they disagree or are unsure, the listing goes to a human review page. The dashboard shows price drops, a fair-price hint based on similar bikes, what changed since the last visit, a watchlist and bikes that have recently gone, with the time they took to disappear.
               </p>
               <div class="tags">
                 <span>Cloudflare Workers &amp; D1</span>
                 <span>Puppeteer</span>
                 <span>GitHub Actions</span>
                 <span>Gemini Vision</span>
-                <span>Bielik LLM</span>
                 <span>Human-in-the-Loop</span>
               </div>
             </div>
@@ -163,7 +163,7 @@
                 </a>
               </div>
               <p class="project-desc">
-                A lead-generation pipeline for selling wood chippers and briquetting machines to Polish firms with wood waste. It collects sole traders from the CEIDG API and companies from the KRS register (walking the official API, including every company registered since 2022), then adds contacts and size signals from GUS REGON, the VAT white list, company websites, web search and EU project lists. A scoring step ranks about 8,900 active firms into tiers by likely fit and suggests the machine to offer. The dashboard shows the firms on a d3 map of Poland with Chart.js charts, next to a sortable lead list. Production runs with Docker Compose (nginx, the app, PostgreSQL) on the company server, with a monthly data refresh.
+                A lead-generation pipeline for selling wood chippers and briquetting machines to Polish firms with wood waste. It collects sole traders from the CEIDG register and companies from KRS, including those registered since 2022, which were found by reading the official API number by number. Contacts and signs of company size come from GUS REGON, the VAT white list, company websites, web search and EU project lists. A scoring step ranks about 8,900 active firms into tiers by likely fit; the top two hold about 680 firms. The dashboard shows them on a map of Poland next to a sortable lead list. It is packaged for a company server with Docker Compose (nginx, the app, PostgreSQL) and a monthly data refresh.
               </p>
               <div class="tags">
                 <span>Python</span>
@@ -189,7 +189,7 @@
                 <a href="https://github.com/OGGEE61/machine-maintenance-app" target="_blank" rel="noopener noreferrer" class="repo-link">GitHub ↗</a>
               </div>
               <p class="project-desc">
-                A self-service spare-parts portal for GROSS briquetting machines and industrial shredders. Each machine gets a QR sticker at the factory. A customer scans it with the phone camera (or types the serial number) and lands on that machine's page: technical specifications, a brochure, and an X-ray diagram whose hotspots open the parts of each module. Ordering needs no account: the cart survives a refresh, and staff get each order by email. An admin panel behind a PIN registers machines and prints their stickers, keeps client details visible to staff only, and moves orders through a to-do queue with CSV export. Covered by Vitest unit tests and Playwright end-to-end tests.
+                A self-service spare-parts portal for GROSS briquetting machines and industrial shredders, covering 27 machine models. Each machine gets a QR sticker at the factory. A customer scans it with a phone and lands on that machine's page, with specifications and an X-ray diagram whose hotspots open the parts of each module. Ordering needs no account, and the cart survives a refresh. Staff work in an admin panel: they register machines and print stickers, manage parts, prices and availability without a new deploy, and move orders through a to-do queue with CSV export. Client details stay visible to staff only. Covered by unit tests (Vitest), end-to-end tests (Playwright) and CI.
               </p>
               <div class="tags">
                 <span>TypeScript</span>
@@ -213,7 +213,7 @@
                 <span class="repo-link">In Production</span>
               </div>
               <p class="project-desc">
-                An AI-assisted CRM and finance tool for a music management agency: artists and bands, project hierarchies (albums, singles, tours), agency commissions, contacts, cost and income invoices with Polish VAT rates, and planned budgets against actual costs that roll up through sub-projects. It works with Google Workspace: invoices from Gmail, project folders and imports from Drive, budget sheets in Sheets and contracts generated from templates. An AI inbox reads each invoice, a separate verifier checks it against the source document, and every suggestion waits in an approval queue until the manager accepts it. A chat assistant works through CRM tools and a pgvector knowledge base, asks for confirmation before acting, and money totals are computed in code, never by the model. Gemini runs in the cloud, with Bielik, Qwen and embeddinggemma running locally through Ollama.
+                An AI-assisted CRM and finance tool for a music management agency: artists, projects (albums, singles, tours), commissions, contacts, invoices with Polish VAT rates, and planned budgets against actual costs. It works with Google Workspace: invoices from Gmail and Drive, budgets in Sheets and contracts generated from templates. An AI inbox reads each invoice, splits files that hold several documents, and a second, independent reading is compared with the first. Nothing is booked until the user approves it. A chat assistant works through CRM tools, imported spreadsheets and a pgvector knowledge base, and asks for confirmation before changing data. Totals are computed in code, never by the model. Users sign in with Google and have owner or member roles. Gemini runs in the cloud with automatic fallback between models, and local models run through Ollama.
               </p>
               <div class="tags">
                 <span>Python</span>
