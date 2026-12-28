@@ -371,6 +371,50 @@ a.project-shot:hover img {
   border-radius: 4px;
 }
 
+/* Doświadczenie, umiejętności, wykształcenie */
+.section + .section {
+  margin-top: 4.5rem;
+}
+
+.cv-list,
+.cv-points {
+  list-style: none;
+}
+
+.cv-item {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 0.25rem 2rem;
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.cv-date,
+.cv-text,
+.cv-points {
+  font-size: 0.93rem;
+  color: var(--muted);
+}
+
+.cv-role {
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.cv-role span {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.cv-role span::before {
+  content: "· ";
+}
+
+.cv-points {
+  margin-top: 0.3rem;
+}
+
 /* Stopka */
 .footer {
   margin-top: 5rem;
@@ -395,6 +439,10 @@ a.project-shot:hover img {
   .project-item {
     grid-template-columns: 1fr;
     gap: 1.1rem;
+  }
+
+  .cv-item {
+    grid-template-columns: 1fr;
   }
 }
 
