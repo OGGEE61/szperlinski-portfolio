@@ -4,8 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Shredder line and T-80BV, 3D model — Max Gustaw Szperliński</title>
-  <meta name="description" content="Interactive 3D model of a shredder line, built as parametric CAD with an AI agent from 2D drawings, with a T-80BV tank next to it at real scale.">
+  <title>Shredder line, 3D model — Max Gustaw Szperliński</title>
+  <meta name="description" content="Interactive 3D model of a shredder line, built as parametric CAD with an AI agent from 2D drawings.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -32,32 +32,71 @@
     .hint { position: fixed; bottom: 1rem; left: 50%; transform: translateX(-50%); padding: 0.45rem 0.85rem;
       border: 1px solid var(--border); border-radius: 999px; background: var(--panel); color: var(--muted);
       font-size: 0.78rem; white-space: nowrap; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
-    .spacer { width: 5.5rem; }
+    .tabs { display: flex; gap: 0.25rem; padding: 0.2rem; border: 1px solid var(--border); border-radius: 8px; }
+    .tabs a { padding: 0.3rem 0.7rem; border-radius: 6px; font-size: 0.82rem; color: var(--muted); }
+    .tabs a[aria-current] { background: var(--text); color: var(--bg); }
+    .tabs a[aria-current]:hover { opacity: 1; }
     @media (max-width: 600px) {
-      .spacer, .title p { display: none; }
+      .title { display: none; }
       .hint { font-size: 0.72rem; }
     }
   </style>
 </head>
 
 <body>
-  <model-viewer src="models/shredder_line_t80.glb" poster="images/cad-t80.jpg"
-    alt="3D model of a shredder line: two industrial shredders, a pallet feeding conveyor and inclined belt conveyors, with a T-80BV tank parked next to them"
+  <model-viewer src="models/shredder_line.glb" poster="images/cad.jpg"
+    alt="3D model of a shredder line: two industrial shredders, a pallet feeding conveyor and inclined belt conveyors"
     camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="2500" rotation-per-second="12deg"
     interaction-prompt="none" shadow-intensity="1" shadow-softness="0.8" exposure="1.05" environment-image="neutral"
-    camera-orbit="35deg 62deg 64%" camera-target="5m 1m 1.5m" min-camera-orbit="auto 0deg auto" max-camera-orbit="auto 88deg auto"></model-viewer>
+    camera-orbit="35deg 60deg 72%" min-camera-orbit="auto 0deg auto" max-camera-orbit="auto 88deg auto"></model-viewer>
 
   <header class="bar">
     <a href="/">← Portfolio</a>
     <div class="title">
-      <h1>Shredder line and T-80BV — 3D model</h1>
-      <p>The line is parametric CAD written with an AI agent from 2D drawings. The tank is at real scale.</p>
+      <h1 id="title">Shredder line — 3D model</h1>
+      <p id="subtitle">Parametric CAD written with an AI agent from 2D drawings</p>
     </div>
-    <span class="spacer" aria-hidden="true"></span>
+    <nav class="tabs" aria-label="3D models">
+      <a href="#line" aria-current="true">Shredder line</a>
+      <a href="#t80">T-80BV</a>
+    </nav>
   </header>
 
   <p class="hint" id="hint">Drag to rotate · Scroll to zoom · Right-drag to pan</p>
   <script>
+    // The tabs are hash links, so each model has its own address (/cad#t80) and the back button works
+    (function () {
+      var viewer = document.querySelector('model-viewer');
+      var title = document.getElementById('title');
+      var subtitle = document.getElementById('subtitle');
+      var models = {
+        line: { src: viewer.getAttribute('src'), alt: viewer.getAttribute('alt'), orbit: viewer.getAttribute('camera-orbit'),
+          title: title.textContent, subtitle: subtitle.textContent },
+        t80: { src: 'models/t80bv.glb', alt: '3D model of a T-80BV tank in 1:35 scale', orbit: '35deg 68deg 100%',
+          title: 'T-80BV — 3D model', subtitle: '1:35 scale model' }
+      };
+
+      function show() {
+        var key = location.hash.slice(1);
+        if (!Object.prototype.hasOwnProperty.call(models, key)) key = 'line';
+        var model = models[key];
+        document.querySelectorAll('.tabs a').forEach(function (tab) {
+          if (tab.hash === '#' + key) tab.setAttribute('aria-current', 'true');
+          else tab.removeAttribute('aria-current');
+        });
+        title.textContent = model.title;
+        subtitle.textContent = model.subtitle;
+        if (viewer.getAttribute('src') === model.src) return;
+        viewer.removeAttribute('poster');
+        viewer.setAttribute('alt', model.alt);
+        viewer.setAttribute('camera-orbit', model.orbit);
+        viewer.setAttribute('src', model.src);
+      }
+
+      window.addEventListener('hashchange', show);
+      show();
+    })();
+
     if (matchMedia('(pointer: coarse)').matches) {
       document.getElementById('hint').textContent = 'Drag to rotate · Pinch to zoom · Two fingers to pan';
     }
