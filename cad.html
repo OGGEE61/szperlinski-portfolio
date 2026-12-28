@@ -4,8 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Shredder line, 3D model — Max Gustaw Szperliński</title>
-  <meta name="description" content="Interactive 3D model of a shredder line, built as parametric CAD with an AI agent from 2D drawings.">
+  <title>Shredder line and T-80BV, 3D model — Max Gustaw Szperliński</title>
+  <meta name="description" content="Interactive 3D model of a shredder line, built as parametric CAD with an AI agent from 2D drawings, with a T-80BV tank next to it at real scale.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -41,17 +41,17 @@
 </head>
 
 <body>
-  <model-viewer src="models/shredder_line.glb" poster="images/cad.jpg"
-    alt="3D model of a shredder line: two industrial shredders, a pallet feeding conveyor and inclined belt conveyors"
+  <model-viewer src="models/shredder_line_t80.glb" poster="images/cad-t80.jpg"
+    alt="3D model of a shredder line: two industrial shredders, a pallet feeding conveyor and inclined belt conveyors, with a T-80BV tank parked next to them"
     camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="2500" rotation-per-second="12deg"
     interaction-prompt="none" shadow-intensity="1" shadow-softness="0.8" exposure="1.05" environment-image="neutral"
-    camera-orbit="35deg 60deg 72%" min-camera-orbit="auto 0deg auto" max-camera-orbit="auto 88deg auto"></model-viewer>
+    camera-orbit="35deg 62deg 64%" camera-target="5m 1m 1.5m" min-camera-orbit="auto 0deg auto" max-camera-orbit="auto 88deg auto"></model-viewer>
 
   <header class="bar">
     <a href="/">← Portfolio</a>
     <div class="title">
-      <h1>Shredder line — 3D model</h1>
-      <p>Parametric CAD written with an AI agent from 2D drawings</p>
+      <h1>Shredder line and T-80BV — 3D model</h1>
+      <p>The line is parametric CAD written with an AI agent from 2D drawings. The tank is at real scale.</p>
     </div>
     <span class="spacer" aria-hidden="true"></span>
   </header>
